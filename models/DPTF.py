@@ -64,7 +64,8 @@ class Model(nn.Module):
             self.activation = nn.GELU()
 
 
-        for period in self.period_len:                         
+        for period in self.period_len:
+            self.seg_num_x.append(self.seq_len // period)
             if self.pred_len % period!=0:
                 self.seg_num_y.append((self.pred_len // period)+1)
             else:
@@ -175,6 +176,7 @@ class Model(nn.Module):
         z_freq = z_freq[:, :, :self.pred_len].permute(0, 2, 1) + seq_mean
 
         out = self.alpha * z_time + (1 - self.alpha) * z_freq
+
 
 
         return out
